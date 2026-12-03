@@ -26,21 +26,30 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout develop-builds
-
-      - name: Merge branches
-        run: git merge develop develop-builds -m "Merge branch develop into develop-builds"
+          git checkout develop
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Translate and Build
+      - name: Update & Push translations
         run: |
           npm run translate
-          npm run prepublish
-
-      - name: Commit and Push changes
-        run: |
           git add .
-          git commit -m "Blocks build"
+          git commit -m "build(translations): update"
+          git push
+
+      - name: Switch to develop-builds branch
+        run: git checkout develop-builds
+
+      - name: Merge branches
+        run: git merge develop develop-builds -m "build(merge): develop -> develop-builds"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build blocks & Push
+        run: |
+          npm run prepublish
+          git add .
+          git commit -m "build(blocks): update"
           git push
