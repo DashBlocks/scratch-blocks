@@ -42,7 +42,8 @@ jobs:
         run: git checkout develop-builds
 
       - name: Merge branches
-        run: git merge develop -m "build(merge): develop -> develop-builds"
+        run: |
+          git merge develop develop-builds -m "build(merge): develop -> develop-builds"
 
       - name: Install dependencies
         run: npm ci
