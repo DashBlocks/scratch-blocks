@@ -35,8 +35,10 @@ jobs:
         run: |
           npm run translate
           git add .
-          git commit -m "build(translations): update"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "build(translations): update"
+            git push
+          fi
 
       - name: Switch to develop-builds branch
         run: git checkout develop-builds
@@ -53,5 +55,7 @@ jobs:
         run: |
           npm run prepublish
           git add .
-          git commit -m "build(blocks): update"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "build(blocks): update"
+            git push
+          fi
