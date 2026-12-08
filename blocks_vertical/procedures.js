@@ -29,6 +29,8 @@ goog.require('Blockly.Blocks');
 goog.require('Blockly.Colours');
 goog.require('Blockly.constants');
 goog.require('Blockly.ScratchBlocks.VerticalExtensions');
+goog.require('Blockly.scratchBlocksUtils');
+
 
 // Serialization and deserialization.
 
@@ -149,67 +151,6 @@ Blockly.ScratchBlocks.ProcedureUtils.getProcCode = function() {
   return this.procCode_;
 };
 
-var threeThemeCategoriesColors = {
-  motion: '#4C97FF',
-  looks: '#9966FF',
-  sounds: '#CF63CF',
-  control: '#FFAB19',
-  event: '#FFBF00',
-  sensing: '#5CB1D6',
-  pen: '#0fBD8C',
-  operators: '#59C059',
-  data: '#FF8C1A',
-  data_lists: '#FF661A',
-  json: '#748BEE',
-  console: '#6B8E5D',
-  more: '#FF6680'
-};
-
-/**
- * Generate colours.
- * @param {string} colour The primary colour.
- * @param {number} darken Darken percent as a value from 0 - 1.
- * @returns {string[]} Colours.
- * @this Blockly.Block
- */
-Blockly.ScratchBlocks.ProcedureUtils.generateColours = function(colour, darken) {
-  var category = Object.entries(threeThemeCategoriesColors).find(function(category) {
-    return category[1].toLowerCase() === colour.toLowerCase();
-  });
-  if (category) {
-    return [
-      Blockly.Colours[category[0]].primary,
-      Blockly.Colours[category[0]].secondary,
-      Blockly.Colours[category[0]].tertiary,
-      Blockly.Colours[category[0]].quaternary || Blockly.Colours[category[0]].tertiary
-    ].map(function(v) {
-      return goog.color.rgbArrayToHex(
-        goog.color.darken(goog.color.hexToRgb(v.slice(0, 7)), darken)
-      );
-    });
-  } else if (window.ReduxStore) {
-    const themeObj = window.ReduxStore.getState().scratchGui.theme.theme.getCustomExtensionColors();
-    return Object.keys(themeObj).length === 0
-      ? [goog.color.rgbArrayToHex(
-          goog.color.darken(goog.color.hexToRgb(colour), darken)
-        )]
-      : [
-          themeObj.primary(colour),
-          themeObj.secondary(colour),
-          themeObj.tertiary(colour),
-          themeObj.quaternary(colour),
-        ].map(function(v) {
-          return goog.color.rgbArrayToHex(
-            goog.color.darken(goog.color.hexToRgb(v.slice(0, 7)), darken)
-          );
-        });
-  } else {
-    return [goog.color.rgbArrayToHex(
-      goog.color.darken(goog.color.hexToRgb(colour), darken)
-    )];
-  }
-};
-
 /**
  * Update the block's structure and appearance to match the internally stored
  * mutation.
@@ -223,7 +164,7 @@ Blockly.ScratchBlocks.ProcedureUtils.updateDisplay_ = function() {
   var connectionMap = this.disconnectOldBlocks_();
   this.removeAllInputs_();
 
-  if (this.customColour_) this.setColour.apply(this, Blockly.ScratchBlocks.ProcedureUtils.generateColours(
+  if (this.customColour_) this.setColour.apply(this, Blockly.scratchBlocksUtils.generateColours(
       this.customColour_, this.type === 'procedures_prototype' ? 0.1 : 0));
 
   this.createAllInputs_(connectionMap);
