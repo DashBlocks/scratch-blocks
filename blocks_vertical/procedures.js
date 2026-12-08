@@ -223,7 +223,8 @@ Blockly.ScratchBlocks.ProcedureUtils.updateDisplay_ = function() {
   var connectionMap = this.disconnectOldBlocks_();
   this.removeAllInputs_();
 
-  if (this.customColour_) this.setColour.apply(this, this.generateColours(this.customColour_, this.type === 'procedures_prototype' ? 0.1 : 0));
+  if (this.customColour_) this.setColour.apply(this, Blockly.ScratchBlocks.ProcedureUtils.generateColours(
+      this.customColour_, this.type === 'procedures_prototype' ? 0.1 : 0));
 
   this.createAllInputs_(connectionMap);
   this.deleteShadows_(connectionMap);
@@ -971,10 +972,9 @@ Blockly.Blocks['procedures_definition'] = {
           "name": "custom_block"
         }
       ],
-      "extensions": ["procedure_definerecolor", "shape_hat", "procedure_def_contextmenu"]
+      "extensions": ["procedure_custom_color", "shape_hat", "procedure_def_contextmenu"]
     });
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
 
 Blockly.Blocks['procedures_call'] = {
@@ -999,7 +999,6 @@ Blockly.Blocks['procedures_call'] = {
   createAllInputs_: Blockly.ScratchBlocks.ProcedureUtils.createAllInputs_,
   updateDisplay_: Blockly.ScratchBlocks.ProcedureUtils.updateDisplay_,
   getReturn: Blockly.ScratchBlocks.ProcedureUtils.getReturn,
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours,
 
   // Exist on all three blocks, but have different implementations.
   mutationToDom: Blockly.ScratchBlocks.ProcedureUtils.callerMutationToDom,
@@ -1037,7 +1036,6 @@ Blockly.Blocks['procedures_prototype'] = {
   deleteShadows_: Blockly.ScratchBlocks.ProcedureUtils.deleteShadows_,
   createAllInputs_: Blockly.ScratchBlocks.ProcedureUtils.createAllInputs_,
   updateDisplay_: Blockly.ScratchBlocks.ProcedureUtils.updateDisplay_,
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours,
 
   // Exist on all three blocks, but have different implementations.
   mutationToDom: Blockly.ScratchBlocks.ProcedureUtils.definitionMutationToDom,
@@ -1073,7 +1071,6 @@ Blockly.Blocks['procedures_declaration'] = {
   deleteShadows_: Blockly.ScratchBlocks.ProcedureUtils.deleteShadows_,
   createAllInputs_: Blockly.ScratchBlocks.ProcedureUtils.createAllInputs_,
   updateDisplay_: Blockly.ScratchBlocks.ProcedureUtils.updateDisplay_,
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours,
 
   // Exist on all three blocks, but have different implementations.
   mutationToDom: Blockly.ScratchBlocks.ProcedureUtils.definitionMutationToDom,
@@ -1107,10 +1104,9 @@ Blockly.Blocks['argument_reporter_boolean'] = {
           "text": ""
         }
       ],
-      "extensions": ["procedure_definerecolor", "output_boolean"]
+      "extensions": ["procedure_custom_color", "output_boolean"]
     });
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
 
 Blockly.Blocks['argument_reporter_array'] = {
@@ -1123,10 +1119,9 @@ Blockly.Blocks['argument_reporter_array'] = {
           "text": ""
         }
       ],
-      "extensions": ["procedure_definerecolor", "output_array"]
+      "extensions": ["procedure_custom_color", "output_array"]
     });
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
 
 Blockly.Blocks['argument_reporter_object'] = {
@@ -1139,10 +1134,9 @@ Blockly.Blocks['argument_reporter_object'] = {
           "text": ""
         }
       ],
-      "extensions": ["procedure_definerecolor", "output_object"]
+      "extensions": ["procedure_custom_color", "output_object"]
     });
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
 
 Blockly.Blocks['argument_reporter_string_number'] = {
@@ -1155,10 +1149,9 @@ Blockly.Blocks['argument_reporter_string_number'] = {
           "text": ""
         }
       ],
-      "extensions": ["procedure_definerecolor", "output_number", "output_string"]
+      "extensions": ["procedure_custom_color", "output_number", "output_string"]
     });
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
 
 Blockly.Blocks['argument_editor_boolean'] = {
@@ -1259,9 +1252,8 @@ Blockly.Blocks['procedures_return'] = {
           "name": "VALUE"
         }
       ],
-      "extensions": ["procedure_definerecolor", "shape_end"]
+      "extensions": ["procedure_custom_color", "shape_end"]
     });
     this.workspace.enableProcedureReturns();
-  },
-  generateColours: Blockly.ScratchBlocks.ProcedureUtils.generateColours
+  }
 };
