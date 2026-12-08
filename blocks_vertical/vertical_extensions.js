@@ -31,7 +31,7 @@ goog.provide('Blockly.ScratchBlocks.VerticalExtensions');
 
 goog.require('Blockly.Colours');
 goog.require('Blockly.constants');
-goog.require('Blockly.ScratchBlocks.ProcedureUtils');
+goog.require('Blockly.scratchBlocksUtils');
 
 /**
  * Helper function that generates an extension based on a category name.
@@ -68,7 +68,7 @@ Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_CUSTOM_COLOR = function() {
 
   const setColor = function(block, color) {
     if (color) {
-      block.setColour.apply(block, Blockly.ScratchBlocks.ProcedureUtils.generateColours(
+      block.setColour.apply(block, Blockly.scratchBlocksUtils.generateColours(
           color, 0));
     } else {
       var colours = Blockly.Colours.more;
