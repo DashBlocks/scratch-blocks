@@ -298,6 +298,10 @@ Blockly.BlockDragger.prototype.endBlockDrag = function(e, currentDragDeltaXY) {
       ws.refreshToolboxSelection_();
     });
   }
+
+  if (goog.isFunction(this.draggingBlock_.ondrop)) {
+    this.draggingBlock_.ondrop();
+  }
 };
 
 /**
