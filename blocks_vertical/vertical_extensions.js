@@ -31,7 +31,6 @@ goog.provide('Blockly.ScratchBlocks.VerticalExtensions');
 
 goog.require('Blockly.Colours');
 goog.require('Blockly.constants');
-goog.require('Blockly.scratchBlocksUtils');
 
 /**
  * Helper function that generates an extension based on a category name.
