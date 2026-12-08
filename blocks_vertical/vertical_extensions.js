@@ -31,7 +31,7 @@ goog.provide('Blockly.ScratchBlocks.VerticalExtensions');
 
 goog.require('Blockly.Colours');
 goog.require('Blockly.constants');
-
+goog.require('Blockly.ScratchBlocks.ProcedureUtils');
 
 /**
  * Helper function that generates an extension based on a category name.
@@ -63,27 +63,53 @@ Blockly.ScratchBlocks.VerticalExtensions.colourHelper = function(category) {
  * @this {Blockly.Block}
  * @readonly
  */
-Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_DEFINERECOLOR = function() {
-  this.isHasDefineRecoloring = true;
-  this.defineRecoloringUpdate = function() {
-    var defineBlock = this;
-    while (defineBlock.getParent()) {
-      defineBlock = defineBlock.getParent();
-    }
-    if (
-      defineBlock.type === 'procedures_definition' &&
-      defineBlock.getChildren()[0] &&
-      defineBlock.getChildren()[0].type === 'procedures_prototype' &&
-      defineBlock.getChildren()[0].customColour_
-    ) {
-      this.setColour.apply(this, this.generateColours(defineBlock.getChildren()[0].customColour_, 0));
+Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_CUSTOM_COLOR = function() {
+  if (this.isInsertionMarker()) return;
+
+  const setColor = function(block, color) {
+    if (color) {
+      block.setColour.apply(block, Blockly.ScratchBlocks.ProcedureUtils.generateColours(
+          color, 0));
     } else {
       var colours = Blockly.Colours.more;
-      this.setColourFromRawValues_(colours.primary, colours.secondary,
+      block.setColourFromRawValues_(colours.primary, colours.secondary,
           colours.tertiary, colours.quaternary);
     }
+
+    // Fix inner shadow blocks using the default color
+    for (var child of block.childBlocks_) {
+      if (child.isShadow()) {
+        if (child.rendered) child.updateColour();
+      }
+    }
   };
-  this.defineRecoloringUpdate();
+  
+  const updateInProcedureStack = function(block) {
+    if (block.type === 'procedures_definition') {
+      let protoBlock = block.getInput('custom_block').connection.targetBlock();
+      if (protoBlock) setColor(block, protoBlock.customColour_);
+    }
+    
+    var topBlock = block;
+    while (topBlock.getParent()) {
+      topBlock = topBlock.getParent();
+    }
+    if (topBlock.type === 'procedures_definition') {
+      let protoBlock = topBlock.getInput('custom_block').connection.targetBlock();
+      if (protoBlock) setColor(block, protoBlock.customColour_);
+    } else {
+      setColor(block, null);
+    }
+  };
+
+  var ogOndrop = this.ondrop;
+  this.ondrop = function() {
+    if (ogOndrop) ogOndrop.call(this);
+    var block = this;
+    queueMicrotask(function() {updateInProcedureStack(block);});
+  };
+  var block = this;
+  queueMicrotask(function() {updateInProcedureStack(block);});
 };
 
 /**
@@ -337,8 +363,8 @@ Blockly.ScratchBlocks.VerticalExtensions.registerAll = function() {
         Blockly.ScratchBlocks.VerticalExtensions.colourHelper(name));
   }
 
-  Blockly.Extensions.register('procedure_definerecolor',
-      Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_DEFINERECOLOR);
+  Blockly.Extensions.register('procedure_custom_color',
+      Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_CUSTOM_COLOR);
 
   // Text fields transcend categories.
   Blockly.Extensions.register('colours_textfield',
