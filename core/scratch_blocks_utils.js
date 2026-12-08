@@ -30,6 +30,8 @@
  **/
 goog.provide('Blockly.scratchBlocksUtils');
 
+goog.require('Blockly.Colours');
+
 
 /**
  * Measure some text using a canvas in-memory.
@@ -233,6 +235,67 @@ Blockly.scratchBlocksUtils.duplicateAndDragCallback = function(oldBlock, event) 
       }
     }, 0);
   };
+};
+
+var threeThemeCategoriesColors = {
+  motion: '#4C97FF',
+  looks: '#9966FF',
+  sounds: '#CF63CF',
+  control: '#FFAB19',
+  event: '#FFBF00',
+  sensing: '#5CB1D6',
+  pen: '#0fBD8C',
+  operators: '#59C059',
+  data: '#FF8C1A',
+  data_lists: '#FF661A',
+  json: '#748BEE',
+  console: '#6B8E5D',
+  more: '#FF6680'
+};
+
+/**
+ * Generate colours for block from primary color.
+ * @param {string} colour The primary colour.
+ * @param {number} darken Darken percent as a value from 0 - 1.
+ * @returns {string[]} Colours.
+ * @this Blockly.Block
+ */
+Blockly.scratchBlocksUtils.generateColours = function(colour, darken) {
+  var category = Object.entries(threeThemeCategoriesColors).find(function(category) {
+    return category[1].toLowerCase() === colour.toLowerCase();
+  });
+  if (category) {
+    return [
+      Blockly.Colours[category[0]].primary,
+      Blockly.Colours[category[0]].secondary,
+      Blockly.Colours[category[0]].tertiary,
+      Blockly.Colours[category[0]].quaternary || Blockly.Colours[category[0]].tertiary
+    ].map(function(v) {
+      return goog.color.rgbArrayToHex(
+        goog.color.darken(goog.color.hexToRgb(v.slice(0, 7)), darken)
+      );
+    });
+  } else if (window.ReduxStore) {
+    const themeObj = window.ReduxStore.getState().scratchGui.theme.theme.getCustomExtensionColors();
+    return Object.keys(themeObj).length === 0
+      ? [goog.color.rgbArrayToHex(
+          goog.color.darken(goog.color.hexToRgb(colour), darken)
+        )]
+      : [
+          themeObj.primary(colour),
+          themeObj.secondary(colour),
+          themeObj.tertiary(colour),
+          themeObj.quaternary(colour),
+        ].map(function(v) {
+          return goog.color.rgbArrayToHex(
+            goog.color.darken(goog.color.hexToRgb(v.slice(0, 7)), darken)
+          );
+        });
+  } else {
+    return [goog.color.rgbArrayToHex(
+      goog.color.darken(goog.color.hexToRgb(colour), darken)
+    )];
+  }
 };
 
 /**
