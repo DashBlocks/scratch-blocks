@@ -469,58 +469,58 @@ Blockly.BlockSvg.REPORTER_HEIGHT_THRESHOLD = 1.0;
  */
 Blockly.BlockSvg.SHAPE_IN_SHAPE_PADDING = {
   1: { // Outer shape: hexagon.
-    0: 5 * Blockly.BlockSvg.GRID_UNIT, // Field in hexagon.
+    0: 4 * Blockly.BlockSvg.GRID_UNIT, // Field in hexagon.
     1: 2 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in hexagon.
-    2: 5 * Blockly.BlockSvg.GRID_UNIT, // Round in hexagon.
+    2: 4 * Blockly.BlockSvg.GRID_UNIT, // Round in hexagon.
     3: 5 * Blockly.BlockSvg.GRID_UNIT, // Square in hexagon.
-    4: 3 * Blockly.BlockSvg.GRID_UNIT, // Plus in hexagon.
-    5: 5 * Blockly.BlockSvg.GRID_UNIT, // Octagon in hexagon.
-    6: 2 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in hexagon.
+    4: 4 * Blockly.BlockSvg.GRID_UNIT, // Plus in hexagon.
+    5: 3 * Blockly.BlockSvg.GRID_UNIT, // Octagon in hexagon.
+    6: 5 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in hexagon.
   },
   2: { // Outer shape: round.
     0: 3 * Blockly.BlockSvg.GRID_UNIT, // Field in round.
-    1: 3 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in round.
+    1: 2 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in round.
     2: 1 * Blockly.BlockSvg.GRID_UNIT, // Round in round.
     3: 3 * Blockly.BlockSvg.GRID_UNIT, // Square in round.
     4: 2 * Blockly.BlockSvg.GRID_UNIT, // Plus in round.
-    5: 1 * Blockly.BlockSvg.GRID_UNIT, // Octagon in round.
-    6: 3 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in round.
+    5: 2 * Blockly.BlockSvg.GRID_UNIT, // Octagon in round.
+    6: 4 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in round.
   },
   3: { // Outer shape: square.
     0: 2 * Blockly.BlockSvg.GRID_UNIT, // Field in square.
-    1: 2 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in square.
-    2: 2 * Blockly.BlockSvg.GRID_UNIT, // Round in square.
-    3: 2 * Blockly.BlockSvg.GRID_UNIT, // Square in square.
-    4: 2 * Blockly.BlockSvg.GRID_UNIT, // Plus in square.
+    1: 1 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in square.
+    2: 1 * Blockly.BlockSvg.GRID_UNIT, // Round in square.
+    3: 1 * Blockly.BlockSvg.GRID_UNIT, // Square in square.
+    4: 1 * Blockly.BlockSvg.GRID_UNIT, // Plus in square.
     5: 1 * Blockly.BlockSvg.GRID_UNIT, // Octagon in square.
-    6: 2 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in square.
+    6: 1 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in square.
   },
   4: { // Outer shape: plus.
-    0: 5 * Blockly.BlockSvg.GRID_UNIT, // Field in plus.
-    1: 4 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in plus.
-    2: 4 * Blockly.BlockSvg.GRID_UNIT, // Round in plus.
-    3: 5 * Blockly.BlockSvg.GRID_UNIT, // Square in plus.
-    4: 3 * Blockly.BlockSvg.GRID_UNIT, // Plus in plus.
-    5: 4 * Blockly.BlockSvg.GRID_UNIT, // Octagon in plus.
+    0: 3 * Blockly.BlockSvg.GRID_UNIT, // Field in plus.
+    1: 2 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in plus.
+    2: 2 * Blockly.BlockSvg.GRID_UNIT, // Round in plus.
+    3: 3 * Blockly.BlockSvg.GRID_UNIT, // Square in plus.
+    4: 2 * Blockly.BlockSvg.GRID_UNIT, // Plus in plus.
+    5: 2 * Blockly.BlockSvg.GRID_UNIT, // Octagon in plus.
     6: 4 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in plus.
   },
   5: { // Outer shape: octagon.
-    0: 5 * Blockly.BlockSvg.GRID_UNIT, // Field in octagon.
-    1: 4 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in octagon.
-    2: 4 * Blockly.BlockSvg.GRID_UNIT, // Round in octagon.
-    3: 5 * Blockly.BlockSvg.GRID_UNIT, // Square in octagon.
-    4: 3 * Blockly.BlockSvg.GRID_UNIT, // Plus in octagon.
+    0: 2 * Blockly.BlockSvg.GRID_UNIT, // Field in octagon.
+    1: 1 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in octagon.
+    2: 1 * Blockly.BlockSvg.GRID_UNIT, // Round in octagon.
+    3: 3 * Blockly.BlockSvg.GRID_UNIT, // Square in octagon.
+    4: 2 * Blockly.BlockSvg.GRID_UNIT, // Plus in octagon.
     5: 1 * Blockly.BlockSvg.GRID_UNIT, // Octagon in octagon.
-    6: 2 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in octagon.
+    6: 3 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in octagon.
   },
   6: { // Outer shape: scrapped.
-    0: 5 * Blockly.BlockSvg.GRID_UNIT, // Field in scrapped.
-    1: 4 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in scrapped.
-    2: 4 * Blockly.BlockSvg.GRID_UNIT, // Round in scrapped.
-    3: 5 * Blockly.BlockSvg.GRID_UNIT, // Square in scrapped.
-    4: 3 * Blockly.BlockSvg.GRID_UNIT, // Plus in scrapped.
-    5: 2 * Blockly.BlockSvg.GRID_UNIT, // Octagon in scrapped.
-    6: 2 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in scrapped.
+    0: 1 * Blockly.BlockSvg.GRID_UNIT, // Field in scrapped.
+    1: 1 * Blockly.BlockSvg.GRID_UNIT, // Hexagon in scrapped.
+    2: 1 * Blockly.BlockSvg.GRID_UNIT, // Round in scrapped.
+    3: 1 * Blockly.BlockSvg.GRID_UNIT, // Square in scrapped.
+    4: 1 * Blockly.BlockSvg.GRID_UNIT, // Plus in scrapped.
+    5: 1 * Blockly.BlockSvg.GRID_UNIT, // Octagon in scrapped.
+    6: 1 * Blockly.BlockSvg.GRID_UNIT, // Scrapped in scrapped.
   },
 };
 
