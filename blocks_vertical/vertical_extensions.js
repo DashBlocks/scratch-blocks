@@ -85,8 +85,11 @@ Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_CUSTOM_COLOR = function() {
   
   const updateInProcedureStack = function(block) {
     if (block.type === 'procedures_definition') {
-      let protoBlock = block.getInput('custom_block').connection.targetBlock();
-      if (protoBlock) setColor(block, protoBlock.customColour_);
+      let connection = block.getInput('custom_block').connection;
+      if (connection) {
+        let protoBlock = connection.targetBlock();
+        if (protoBlock) setColor(block, protoBlock.customColour_);
+      }
     }
     
     var topBlock = block;
@@ -94,8 +97,11 @@ Blockly.ScratchBlocks.VerticalExtensions.PROCEDURE_CUSTOM_COLOR = function() {
       topBlock = topBlock.getParent();
     }
     if (topBlock.type === 'procedures_definition') {
-      let protoBlock = topBlock.getInput('custom_block').connection.targetBlock();
-      if (protoBlock) setColor(block, protoBlock.customColour_);
+      let connection = topBlock.getInput('custom_block').connection;
+      if (connection) {
+        let protoBlock = connection.targetBlock();
+        if (protoBlock) setColor(block, protoBlock.customColour_);
+      }
     } else {
       setColor(block, null);
     }
