@@ -769,9 +769,6 @@ Blockly.BlockSvg.prototype.render = function(opt_bubble) {
  */
 Blockly.BlockSvg.prototype.renderFields_ = function(fieldList, cursorX,
     cursorY) {
-  if (this.edgeShape_ && this.inputList.find(function(v) {return v.type === Blockly.NEXT_STATEMENT})) {
-    cursorX += this.edgeShapeWidth_ + Blockly.BlockSvg.CORNER_RADIUS * 2
-  }
   if (this.RTL) {
     cursorX = -cursorX;
   }
@@ -974,29 +971,6 @@ Blockly.BlockSvg.prototype.renderCompute_ = function(iconWidth) {
     }
     previousRow = row;
   }
-
-  /*
-  // Fix incorrect width calculations for mega-chin blocks
-  // i.e., C- or E- shaped blocks with labels and/or inputs on the end branch
-  if (hasStatement) {
-    // The mega-chin block issue only happens to blocks with images
-    const input = inputList[inputList.length - 1];
-    const field = input.fieldRow[0];
-    if (field instanceof Blockly.FieldImage) {
-      // Check for inputs before the last branch
-      const measureables = [];
-      for (var i = inputList.length - 1; i--; ) {
-        if (inputList[i].type == Blockly.NEXT_STATEMENT) break;
-        measureables.push(inputList[i]);
-      }
-
-      if (measureables.length) {
-        const newWidth = measureables.reduce(function(w, input) {return w + input.fieldWidth}, 0);
-        input.fieldWidth = newWidth * (Blockly.BlockSvg.BOX_FIELD_PADDING / 4);
-      }
-    }
-  }
-  */
   
   // Compute padding for output blocks.
   // Data is attached to the row.
@@ -1031,8 +1005,7 @@ Blockly.BlockSvg.prototype.renderCompute_ = function(iconWidth) {
 Blockly.BlockSvg.prototype.computeInputWidth_ = function(input) {
   // Empty input shape widths.
   if (input.type == Blockly.INPUT_VALUE && (!input.connection || !input.connection.isConnected())) {
-    const shape = input.connection.getOutputShape();
-    const customShape = Blockly.BlockSvg.CUSTOM_SHAPES.get(shape);
+    const customShape = Blockly.BlockSvg.CUSTOM_SHAPES.get(input.connection.getOutputShape());
     if (customShape) return customShape.emptyInputWidth;
   }
   return 0;
@@ -1494,7 +1467,8 @@ Blockly.BlockSvg.prototype.renderDrawRight_ = function(steps,
           // to avoid overlapping with the notch.
           if (this.previousConnection && (!inputRows[y - 1] || inputRows[y - 1].type !== Blockly.BlockSvg.INLINE)) {
             cursorX = Math.max(cursorX, Blockly.BlockSvg.INPUT_AND_FIELD_MIN_X +
-              (!(!this.previousConnection || !this.previousConnection.targetConnection || !this.getSurroundParent()) ? 0 : this.edgeShapeWidth_));
+              (!(!this.previousConnection || !this.previousConnection.targetConnection || !this.getSurroundParent()) ? 0 : this.edgeShapeWidth_) +
+              (y > 0 ? Blockly.BlockSvg.STATEMENT_INPUT_EDGE_WIDTH : 0));
           }
           connectionX = this.RTL ? -cursorX : cursorX;
           // Attempt to center the connection vertically.
